@@ -12,3 +12,4 @@ wheels/
 .env
 data/*.duckdb
 _archive/
+data/chroma/
