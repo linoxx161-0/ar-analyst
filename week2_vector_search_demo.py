@@ -1,27 +1,12 @@
 import chromadb
-from chromadb import EmbeddingFunction, Documents, Embeddings
-from openai import OpenAI
 
-from ar_analyst.config import load_settings
+from ar_analyst.embeddings import OllamaEmbeddingFunction
 from week2_chunking_demo import DOCUMENTO, dividir_em_chunks
-
-settings = load_settings()
-_client_gemini = OpenAI(base_url=settings.base_url, api_key=settings.api_key)
-
-
-class GeminiEmbeddingFunction(EmbeddingFunction):
-    def __call__(self, input: Documents) -> Embeddings:
-        resposta = _client_gemini.embeddings.create(
-            model="gemini-embedding-001",
-            input=input,
-        )
-        return [item.embedding for item in resposta.data]
-
 
 cliente = chromadb.PersistentClient(path="data/chroma")
 colecao = cliente.get_or_create_collection(
     "politicas",
-    embedding_function=GeminiEmbeddingFunction(),
+    embedding_function=OllamaEmbeddingFunction(),
 )
 
 chunks = dividir_em_chunks(DOCUMENTO)

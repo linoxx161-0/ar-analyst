@@ -1,0 +1,22 @@
+﻿description: "Avaliacao do AR Analyst - respostas sobre politica de cobranca"
+
+prompts:
+  - "{{pergunta}}"
+
+providers:
+  - id: "python:promptfoo_provider.py"
+
+tests:
+  - vars:
+      pergunta: "o que fazer com cliente que nao paga ha muito tempo?"
+    assert:
+      - type: icontains
+        value: "cobrança"
+      - type: icontains
+        value: "90 dias"
+
+  - vars:
+      pergunta: "qual a capital da Franca?"
+    assert:
+      - type: icontains
+        value: "não encontrei"
