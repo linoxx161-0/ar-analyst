@@ -42,9 +42,10 @@ def executar_sql(query: str) -> dict:
     try:
         resultado = con.sql(query).fetchall()
         colunas = [desc[0] for desc in con.sql(query).description]
+    except duckdb.Error as e:
+        return {"sucesso": False, "erro": f"Erro ao executar o SQL: {e}"}
     finally:
         con.close()
-
     return {
         "sucesso": True,
         "colunas": colunas,
